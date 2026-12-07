@@ -4,8 +4,8 @@
 </head>
 <body bgcolor="SlateBlue">
 
-	<h3>MAHA Reg</h3>
-
+	<h3>MAHA</h3>
+    <h3>Release 02</h3>
 
 	<form action="register" method="post">
 		<pre>
