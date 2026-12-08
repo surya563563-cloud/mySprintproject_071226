@@ -1,0 +1,22 @@
+- mystudents:
+  - name: Raju
+    phoneno: 1234567890
+    address:
+      doorno: 12
+      street: MG Road
+      city: hyderabad
+      pincode: 500001
+  - name: Ramesh
+    phoneno: 9876543210
+    address:
+      doorno: 14
+      street: RT Nagar
+      city: bangalore
+      pincode: 560001
+  - name: Suresh
+    phoneno: 4567891230
+    address:
+      doorno: 16
+      street: Park Street
+      city: kolkata
+      pincode: 700001    
