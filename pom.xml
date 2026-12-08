@@ -14,24 +14,22 @@
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<java.version>1.8</java.version>
+		<java.version>17</java.version>
 		<servlet.port>9090</servlet.port>
 		<jetty.stop.port>9091</jetty.stop.port>
-		<spring.version>5.1.3.RELEASE</spring.version>
+		<spring.version>7.1.0</spring.version>
 		<cglib.version>3.2.10</cglib.version>
+		<jackson.version>2.23.0</jackson.version>
+		<protobuf.version>3.25.5</protobuf.version>
+		<commons-io.version>2.22.0</commons-io.version>
+		<thymeleaf.version>3.1.7.RELEASE</thymeleaf.version>
+		<log4j2.version>2.25.3</log4j2.version>
 		<maven.compiler.target>${java.version}</maven.compiler.target>
 		<maven.compiler.source>${java.version}</maven.compiler.source>
 	</properties>
 
 	<dependencies>
          
-        <dependency>
-            <groupId>javax.annotation</groupId>
-            <artifactId>javax.annotation-api</artifactId>
-            <version>1.3.2</version>
-            <scope>provided</scope>
-        </dependency>
-        
 		<!-- Spring core & mvc -->
 		<dependency>
 			<groupId>org.springframework</groupId>
@@ -66,11 +64,33 @@
 		</dependency>
 		
 		<dependency>
-   			<groupId>mysql</groupId>
-   			<artifactId>mysql-connector-java</artifactId>
-   			<version>8.0.16</version>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<version>8.4.0</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.google.protobuf</groupId>
+			<artifactId>protobuf-java</artifactId>
+			<version>${protobuf.version}</version>
 		</dependency>
 		
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-api</artifactId>
+			<version>${log4j2.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-core</artifactId>
+			<version>${log4j2.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-slf4j2-impl</artifactId>
+			<version>${log4j2.version}</version>
+		</dependency>
+
 		
 		<!-- CGLib for @Configuration -->
 		<dependency>
@@ -83,25 +103,17 @@
 
 		<!-- Servlet Spec -->
 		<dependency>
-			<groupId>javax.servlet</groupId>
-			<artifactId>javax.servlet-api</artifactId>
-			<version>3.1.0</version>
+			<groupId>jakarta.servlet</groupId>
+			<artifactId>jakarta.servlet-api</artifactId>
+			<version>6.1.0</version>
 			<scope>provided</scope>
 		</dependency>
 
 		<!-- Thymeleaf -->
 		<dependency>
 			<groupId>org.thymeleaf</groupId>
-			<artifactId>thymeleaf-spring5</artifactId>
-			<version>3.0.11.RELEASE</version>
-		</dependency>
-
-		<!-- Logging -->
-		<dependency>
-			<groupId>log4j</groupId>
-			<artifactId>log4j</artifactId>
-			<version>1.2.14</version>
-			<scope>runtime</scope>
+			<artifactId>thymeleaf-spring6</artifactId>
+			<version>${thymeleaf.version}</version>
 		</dependency>
 
 		<!-- JSR-330 for @Inject -->
@@ -111,24 +123,17 @@
 			<version>1</version>
 		</dependency>
 
-		<!-- Commons Upload for File upload -->
-		<dependency>
-			<groupId>commons-fileupload</groupId>
-			<artifactId>commons-fileupload</artifactId>
-			<version>1.4</version>
-			<scope>runtime</scope>
-		</dependency>
 		<dependency>
 			<groupId>commons-io</groupId>
 			<artifactId>commons-io</artifactId>
-			<version>2.7</version>
+			<version>${commons-io.version}</version>
 		</dependency>
 
 		<!-- Jackson JSON Mapper -->
 		<dependency>
 			<groupId>com.fasterxml.jackson.core</groupId>
 			<artifactId>jackson-databind</artifactId>
-			<version>2.9.8</version>
+			<version>${jackson.version}</version>
 		</dependency>
 
 
@@ -152,9 +157,9 @@
 		<finalName>${project.name}</finalName>
 		<plugins>
 			<plugin>
-				<groupId>org.eclipse.jetty</groupId>
-				<artifactId>jetty-maven-plugin</artifactId>
-				<version>9.4.14.v20181114</version>
+				<groupId>org.eclipse.jetty.ee11</groupId>
+				<artifactId>jetty-ee11-maven-plugin</artifactId>
+				<version>12.1.16</version>
 				<configuration>
 					<httpConnector>
 						<port>${servlet.port}</port>
@@ -164,7 +169,6 @@
 					<webApp>
 						<contextPath>/</contextPath>
 					</webApp>
-					<scanIntervalSeconds>5</scanIntervalSeconds>
 					<scanTargetPatterns>
 						<scanTargetPattern>
 							<directory>src/main/webapp/WEB-INF</directory>
@@ -184,10 +188,6 @@
 						<goals>
 							<goal>start</goal>
 						</goals>
-						<configuration>
-							<scanIntervalSeconds>0</scanIntervalSeconds>
-							<daemon>true</daemon>
-						</configuration>
 					</execution>
 					<execution>
 						<id>stop-it</id>
@@ -199,16 +199,6 @@
 				</executions>
 			</plugin>
 			
-			<plugin>
-				<groupId>org.apache.tomcat.maven</groupId>
-				<artifactId>tomcat7-maven-plugin</artifactId>
-				<version>2.2</version>
-				<configuration>
-					<port>9091</port>
-					<server>Tomcat</server>
-					<path>/</path>
-				</configuration>
-			</plugin>
 			 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
     <artifactId>maven-war-plugin</artifactId>

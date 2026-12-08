@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+	<Appenders>
+		<RollingFile name="file" fileName="${sys:java.io.tmpdir}/app.log"
+			filePattern="${sys:java.io.tmpdir}/app-%i.log">
+			<PatternLayout pattern="%d{ABSOLUTE} %5p %c{1}:%L - %m%n" />
+			<Policies>
+				<SizeBasedTriggeringPolicy size="1MB" />
+			</Policies>
+			<DefaultRolloverStrategy max="1" />
+		</RollingFile>
+		<Console name="stdout" target="SYSTEM_OUT">
+			<ThresholdFilter level="INFO" onMatch="ACCEPT" onMismatch="DENY" />
+			<PatternLayout pattern="%d{ABSOLUTE} %5p %c{1}:%L - %m%n" />
+		</Console>
+	</Appenders>
+	<Loggers>
+		<Root level="DEBUG">
+			<AppenderRef ref="file" />
+			<AppenderRef ref="stdout" />
+		</Root>
+	</Loggers>
+</Configuration>
