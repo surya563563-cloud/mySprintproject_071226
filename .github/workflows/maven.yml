@@ -4,7 +4,7 @@ on:
     branches: [ "main" ]
 jobs:
   compile:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       - uses: actions/checkout@v3
       - name: Configure Maven Central mirror
@@ -18,7 +18,7 @@ jobs:
       - name: Build with maven
         run: mvn clean compile   
   security-check:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     needs: compile
     steps:
       - uses: actions/checkout@v4
@@ -51,7 +51,7 @@ jobs:
         run: gitleaks detect --source . report-format json --report-path gitleaks-report.json
       
   test:
-      runs-on: ubuntu-latest
+      runs-on: self-hosted
       needs: security-check
       steps:
        - uses: actions/checkout@v3
@@ -66,7 +66,7 @@ jobs:
        - name: Run Tests
          run: mvn test    
   package:
-      runs-on: ubuntu-latest
+      runs-on: self-hosted
       needs: test
       steps:
        - uses: actions/checkout@v3
@@ -81,7 +81,7 @@ jobs:
        - name: Package with maven
          run: mvn package  
   install:
-      runs-on: ubuntu-latest
+      runs-on: self-hosted
       needs: package
       steps:
        - uses: actions/checkout@v3
